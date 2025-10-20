@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Flip Cards</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #f8f9fa;
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    .card-container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      perspective: 1000px;
+      width: 100%;
+      max-width: 1000px;
+    }
+
+    .card {
+      width: 100%;
+      height: 320px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.8s;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+      background: #fff;
+    }
+
+    
+    .card-front {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .card-front img {
+      width: 100%;
+      height: 80%;
+      object-fit: cover;
+    }
+
+    .card-front h3 {
+      margin: 10px 0;
+      font-size: 1.1rem;
+      color: #0077b6;
+    }
+
+    
+    .card-back {
+      transform: rotateY(180deg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 15px;
+      text-align: center;
+      color: #333;
+    }
+
+    .card-back h3 {
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+      color: #0077b6;
+    }
+
+    .card-back p {
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+
+    /* --------- Responsive --------- */
+    @media (max-width: 900px) {
+      .card-container {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .card-container {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card-container">
+    <!-- Card 1 -->
+    <div class="card">
+      <div class="card-face card-front">
+        <img src="img/footer4.jpg" alt="Image 1">
+        <h3>Seafood</h3>
+      </div>
+      <div class="card-face card-back">
+        <h3>shrimp</h3>
+        <p>Shrimp is a type of seafood. It is small and has a hard shell. People cook shrimp in many ways, such as frying, grilling, or boiling. It is rich in protein and low in fat.</p>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="card">
+      <div class="card-face card-front">
+        <img src="img/footer8.jpg" alt="Image 2">
+        <h3>Maet</h3>
+      </div>
+      <div class="card-face card-back">
+        <h3>maet</h3>
+        <p>Meat is animal flesh that people eat. It gives the body protein and energy. There are many types of meat, such as beef, chicken, and lamb</p>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="card">
+      <div class="card-face card-front">
+        <img src="img/footer6.jpg" alt="Image 3">
+        <h3>Desserts</h3>
+      </div>
+      <div class="card-face card-back">
+        <h3>Desserts</h3>
+        <p>Desserts are sweet foods usually eaten after the main meal. They can include cakes, cookies, ice cream, and pastries. Desserts are loved by many people because they taste sweet and delicious.</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
